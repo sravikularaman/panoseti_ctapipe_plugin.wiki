@@ -1,8 +1,8 @@
 Here are some notes to help understand 
-> how to analyse PANOSETI/Dark100 data using ctapipe
-> how the plugin works so you contribute to its improvement
+- how to analyse PANOSETI/Dark100 data using ctapipe
+- how the plugin works so you contribute to its improvement
 
-# What is ctapipe?
+## What is ctapipe?
 
 # Why ctapipe for PANOSETI?
 
