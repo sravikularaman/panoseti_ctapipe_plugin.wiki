@@ -29,15 +29,35 @@ The essential difference between PANOSETI data and CTAO data is this: CTAO data 
 # What does this plugin do?
 
 The plugin is structured in the following way:
-Scientific-Vault/
-├── 00 Inbox/
-├── 01 Concepts/
-│   ├── cosmic-ray-ionization.md
-│   ├── synchrotron-emission.md
-│   └── molecular-clouds.md
-├── 02 Papers/
-│   └── Indriolo_2007.md
-└── 03 Questions/
+```text
+panoseti_ctapipe_plugin/
+├── __init__.py
+├── pyproject.toml
+├── setup.py
+├── utils/
+│   ├── __init__.py
+│   ├── calibration.py
+│   ├── coincidence.py
+│   ├── data_filtering.py
+│   ├── meridian_flip.py
+│   ├── pedestal_pedvar.py
+│   ├── pointing_offset.py
+│   ├── timing.py
+│   └── visualisation.py
+└── plugin_src/
+    ├── __init__.py
+    ├── eventsource.py
+    ├── functions.py
+    └── instrument.py
+
+```
 
 
 # How to use this plugin?
+
+Clone this repository and while in the base directory, do:
+
+```
+pip install -e .
+```
+if you would like to be able to edit the plugin.
