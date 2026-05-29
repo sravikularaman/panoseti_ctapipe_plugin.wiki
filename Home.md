@@ -1,6 +1,6 @@
 Here are some notes to help understand 
 - how the plugin works so you contribute to its improvement
-- how to analyse PANOSETI/Dark100 data using ctapipe (click [here](#how) to skip to this part)
+- how to analyse PANOSETI/Dark100 data using ctapipe (click [here](#how-to-use-this-plugin) to skip to this part)
 
 # What is ctapipe?
 
@@ -53,7 +53,7 @@ panoseti_ctapipe_plugin/
 ```
 
 
-# How to use this plugin? {#how}
+# How to use this plugin?
 
 Clone this repository and while in the base directory, do:
 
