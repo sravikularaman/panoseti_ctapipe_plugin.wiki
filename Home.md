@@ -24,7 +24,7 @@ Based on the description (here, in my own words) of commonly-used data levels, "
 
 [ctapipe](https://ctapipe.readthedocs.io/en/latest/) is open-source and has a large team of active contributors with a lot of experience in gamma-ray data analysis. For many of the processing steps like image cleaning or reconstruction, several algorithms have already been implemented and tested inside the [ctapipe](https://ctapipe.readthedocs.io/en/latest/) framework. If new algorithms are needed, anyone is welcome to contribute. 
 
-The essential difference between PANOSETI data and CTAO data is this: CTAO data are waveforms. For each event, for each pixel, the raw data is a list of points that were sampled along the waveform (time-dependent info). Whereas PANOSETI data has a pulse height value, therefore one value per pixel per event. Although the time-dependent data can be used to do some time-based cleaning, it is discarded when going from R0 to DL1. This means that raw PANOSETI data can be seen as R0 data that has the format of DL1. Or it can be artificially rendered into a 3D format by adding synthetic data to form a waveform that would correspond to the pulse height. This would also allow us to use [ctapipe](https://ctapipe.readthedocs.io/en/latest/) from lower steps. Although, PANOSETI uses a custom [pypff](https://github.com/panoseti/pypff) format, no matter how we consider the data level, many of the processing steps are the same. Therefore, instead of writing each algorithm by hand to apply them on this data, a plugin allows PANOSETI data to be processed using [ctapipe](https://ctapipe.readthedocs.io/en/latest/).
+The essential difference between PANOSETI data and CTAO data is this: CTAO data are waveforms and PANOSETI data are pulse-height values. Although the time-dependent (waveform) data can be used to do some time-based cleaning, it is discarded when going from R0 to DL1. This means that raw PANOSETI data can be seen as R0 data that has the format of DL1 (current approach). Or it can be rendered into a 3D format by adding synthetic data to form a waveform that would correspond to the pulse height. This would also allow us to use [ctapipe](https://ctapipe.readthedocs.io/en/latest/) from lower steps. 
 
 # What does this plugin do?
 
@@ -67,21 +67,13 @@ panoseti_ctapipe_plugin/
         * _apply_rate_spike_filters_ removes events close to a rate-spike from all telescopes.
         * filter°invalid_timestamps removes any invalid timestamps that happened before 2000.
         * _apply_timing_corrections_ corrects timing offsets with respect to a reference telescope.
-        * match_telescope_coincidences
-        * subtract_pedestals 
+        * match_telescope_coincidences builds coincident event-list.
+        * subtract_pedestals removes the pedestal values from data.
         * _apply_meridian_flip_corrections_ flips images if from dataset post-meridian-flip.
-        * _apply_gain_corrections_ 
-        * build_event_from_coincidences
-        * _build_calibrated_events_
-        * _generator
-        * close
-        * compute_pedestal_pedvar
-        * load gains
-        * observation_blocks
-        * scheduling_blocks
-        * 
-
-
+        * _apply_gain_corrections_ applies gain corrections.
+        * build_event_from_coincidences builds a container for coincident events.
+        * _generator does all of the above steps when called.
+        * observation_blocks, scheduling blocks store information about the observation run.
 
 # How to use this plugin?
 
@@ -91,3 +83,5 @@ Clone this repository and while in the base directory, do:
 pip install -e .
 ```
 if you would like to be able to edit the plugin.
+
+The plugin_demo notebook shows an example of using this plugin.
