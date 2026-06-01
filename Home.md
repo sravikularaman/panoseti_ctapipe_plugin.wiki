@@ -52,6 +52,36 @@ panoseti_ctapipe_plugin/
 
 ```
 
+* __init__.py: Package interface which exports everything accessible to the user (also present in subpackages)
+* pyproject.toml: Package metadata and dependency management. Declares the plugin as a ctapipe I/O plugin.
+* setup.py: Setup script which delegates to pyproject.toml for configuration.
+* **utils**: Folder containing several python files. Each relates to one step in the data reduction and contains a polished version of those in HEAP.
+* **plugin_src**: Core implementation subpackage with main plugin modules.
+    * instrument.py: Description of detector hardware and telescope array.
+    * functions.py: Imports necessary functions from different modules in utils for convenience.
+    * **eventsource.py**: Main module implementing ctapipe's EventSource for reading pff files. Main methods are:
+        * ___init___ initialises the event source
+        * _is_compatible_ checks if an observation run folder contains PH-mode (1024 pixels) .pff files.
+        * _load_raw_telescope_streams_ loads raw data and metadata from the observation run folder.
+        * _apply_packet_loss_filters_ removes events with packet loss from all telescopes.
+        * _apply_rate_spike_filters_ removes events close to a rate-spike from all telescopes.
+        * filter°invalid_timestamps removes any invalid timestamps that happened before 2000.
+        * _apply_timing_corrections_ corrects timing offsets with respect to a reference telescope.
+        * match_telescope_coincidences
+        * subtract_pedestals 
+        * _apply_meridian_flip_corrections_ flips images if from dataset post-meridian-flip.
+        * _apply_gain_corrections_ 
+        * build_event_from_coincidences
+        * _build_calibrated_events_
+        * _generator
+        * close
+        * compute_pedestal_pedvar
+        * load gains
+        * observation_blocks
+        * scheduling_blocks
+        * 
+
+
 
 # How to use this plugin?
 
